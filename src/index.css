@@ -24,3 +24,12 @@ h1, .heading { font-family: "League Spartan", system-ui, sans-serif; font-weight
 .reader { font-family: "Source Serif 4", Georgia, serif; font-size: 19px; line-height: 1.625; max-width: 65ch; }
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* Memoria gap: a light underline, not a box. Green = right, red = wrong, only after "Check". */
+.gap-input {
+  background: transparent; color: var(--text); font: inherit; line-height: 1.4; text-align: center;
+  border: 0; border-bottom: 2px solid var(--muted); border-radius: 0; padding: 0 2px; outline: none;
+}
+.gap-input:focus { border-bottom-color: var(--text); }
+.gap-input[data-state='good'] { border-bottom-color: var(--ok); }
+.gap-input[data-state='bad'] { border-bottom-color: var(--bad); }

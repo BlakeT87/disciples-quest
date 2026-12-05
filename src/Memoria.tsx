@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Citation } from './Citation'
 import { ALLOW_TEXT_EXERCISES } from './lib/flags'
 import {
-  gapIndices, hangmanWord, hintLetter, isCorrect, isCorrectWithHint, isSolved, lettersIn, memoriaNext, revealNext,
+  gapIndices, hangmanWord, hintLetter, isCorrect, isSolved, lettersIn, memoriaNext, revealNext,
   splitWord, words, type GapPhase, type MemoriaState, type RevealState,
 } from './lib/memoria'
 import { loadPassage, reportFums, type Passage } from './lib/scripture'
@@ -102,7 +102,7 @@ function Gaps({ verse, phase, onNext, onBack }: { verse: Passage; phase: GapPhas
     if (!peek) box.current?.querySelector('input')?.focus()
   }, [phase, peek])
 
-  const ok = (i: number) => (hinted ? isCorrectWithHint : isCorrect)(typed[i] ?? '', ws[i])
+  const ok = (i: number) => isCorrect(typed[i] ?? '', ws[i])
   const right = [...blanks].filter(ok).length
   const missed = blanks.size - right
   const allRight = missed === 0
@@ -119,48 +119,42 @@ function Gaps({ verse, phase, onNext, onBack }: { verse: Passage; phase: GapPhas
           {verse.reference} · Round {phase} of 3 · {ROUND_LABEL[phase]}
         </p>
         <p className="text-sm" style={{ color: 'var(--muted)' }}>
-          Type the missing words{hinted ? ' (each box starts with the first letter; type the rest, or the whole word)' : ''}. Press space for
+          Type the missing words{hinted ? ' (the first letters are shown above)' : ''}. Press space for
           the next gap. Nothing is graded; the count only helps you decide whether to keep studying.
         </p>
         {peek ? (
           <Intact verse={verse} showRef={false} />
         ) : (
-          <p ref={box} className="reader" style={{ lineHeight: 2.9 }}>
-            {ws.map((w, i) => {
-              if (!blanks.has(i)) return <span key={i} className="mr-2">{w}</span>
-              const { lead, body, trail } = splitWord(w)
-              const good = checked && ok(i)
-              const bad = checked && !good
-              const first = hinted ? [...body][0] ?? '' : ''
-              const restLen = hinted ? Math.max(1, [...body].length - 1) : [...body].length
-              return (
-                <span key={i} className="mr-2 whitespace-nowrap">
-                  {lead}
-                  <span
-                    className="inline-flex items-baseline rounded-md px-1"
-                    style={{
-                      background: 'var(--surface)',
-                      border: `1px solid ${good ? 'var(--ok)' : bad ? 'var(--bad)' : 'var(--border)'}`,
-                      borderBottom: `2px solid ${good ? 'var(--ok)' : bad ? 'var(--bad)' : 'var(--muted)'}`,
-                    }}
-                  >
-                    {hinted && <span style={{ color: 'var(--muted)' }}>{first}</span>}
+          <>
+            {hinted && (
+              <p className="reader" aria-hidden="true" style={{ color: 'var(--muted)', letterSpacing: '0.08em' }}>
+                {ws.map((w, i) => (blanks.has(i) ? [...splitWord(w).body][0] ?? '' : w)).join(' ')}
+              </p>
+            )}
+            <p ref={box} className="reader" style={{ lineHeight: 1.9 }}>
+              {ws.map((w, i) => {
+                if (!blanks.has(i)) return <span key={i} className="mr-2">{w}</span>
+                const { lead, body, trail } = splitWord(w)
+                const state = checked ? (ok(i) ? 'good' : 'bad') : 'idle'
+                return (
+                  <span key={i} className="mr-2 whitespace-nowrap">
+                    {lead}
                     <input
                       value={typed[i] ?? ''}
                       onChange={(e) => { setTyped({ ...typed, [i]: e.target.value }); setChecked(false) }}
                       onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); nextInput(e.currentTarget) } }}
-                      aria-label={`Missing word ${i + 1}${hinted ? `, starts with ${first}` : ''}`}
+                      aria-label={`Missing word ${i + 1}${hinted ? `, starts with ${[...body][0] ?? ''}` : ''}`}
                       autoCapitalize="off" autoComplete="off" autoCorrect="off" spellCheck={false}
-                      size={Math.max(2, restLen)}
-                      className="bg-transparent outline-none"
-                      style={{ color: 'var(--text)', fontFamily: 'inherit', fontSize: 'inherit', border: 0, padding: 0 }}
+                      size={Math.max(2, [...body].length)}
+                      data-state={state}
+                      className="gap-input"
                     />
+                    {trail}
                   </span>
-                  {trail}
-                </span>
-              )
-            })}
-          </p>
+                )
+              })}
+            </p>
+          </>
         )}
         {checked && (
           <p role="status" className="reader">
