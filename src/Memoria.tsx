@@ -115,7 +115,7 @@ function Gaps({ verse, phase, onNext, onBack }: { verse: Passage; phase: GapPhas
           {verse.reference} · Round {phase} of 3 · {ROUND_LABEL[phase]}
         </p>
         <p className="text-sm" style={{ color: 'var(--muted)' }}>
-          Type the missing words{hinted ? ' (the first letter is given; type the rest, or the whole word)' : ''}. Press space for
+          Type the missing words{hinted ? ' (each box starts with the first letter; type the rest, or the whole word)' : ''}. Press space for
           the next gap. Nothing is graded; the count only helps you decide whether to keep studying.
         </p>
         {peek ? (
@@ -132,23 +132,26 @@ function Gaps({ verse, phase, onNext, onBack }: { verse: Passage; phase: GapPhas
               return (
                 <span key={i} className="mr-2 whitespace-nowrap">
                   {lead}
-                  {hinted && <span style={{ color: 'var(--accent)' }}>{first}</span>}
-                  <input
-                    value={typed[i] ?? ''}
-                    onChange={(e) => { setTyped({ ...typed, [i]: e.target.value }); setChecked(false) }}
-                    onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); nextInput(e.currentTarget) } }}
-                    aria-label={`Missing word ${i + 1}${hinted ? `, starts with ${first}` : ''}`}
-                    autoCapitalize="off" autoComplete="off" autoCorrect="off" spellCheck={false}
-                    size={Math.max(3, restLen + 1)}
-                    className="rounded-md px-1 text-center"
+                  <span
+                    className="inline-flex items-baseline rounded-md px-1"
                     style={{
                       background: 'var(--surface)',
-                      color: 'var(--text)',
                       border: `1px solid ${good ? 'var(--accent)' : bad ? 'var(--muted)' : 'var(--border)'}`,
                       borderBottom: `2px solid ${good ? 'var(--accent)' : 'var(--muted)'}`,
-                      fontFamily: 'inherit', fontSize: 'inherit',
                     }}
-                  />
+                  >
+                    {hinted && <span style={{ color: 'var(--accent)' }}>{first}</span>}
+                    <input
+                      value={typed[i] ?? ''}
+                      onChange={(e) => { setTyped({ ...typed, [i]: e.target.value }); setChecked(false) }}
+                      onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); nextInput(e.currentTarget) } }}
+                      aria-label={`Missing word ${i + 1}${hinted ? `, starts with ${first}` : ''}`}
+                      autoCapitalize="off" autoComplete="off" autoCorrect="off" spellCheck={false}
+                      size={Math.max(2, restLen)}
+                      className="bg-transparent outline-none"
+                      style={{ color: 'var(--text)', fontFamily: 'inherit', fontSize: 'inherit', border: 0, padding: 0 }}
+                    />
+                  </span>
                   {trail}
                 </span>
               )
