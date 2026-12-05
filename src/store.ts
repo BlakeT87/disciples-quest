@@ -9,6 +9,12 @@ interface State {
   completeToday: () => void
 }
 
+// Testing aid: visiting /disciples-quest/?reset=1 clears this device's progress.
+if (new URLSearchParams(location.search).has('reset')) {
+  localStorage.removeItem('disciples-quest-v1')
+  history.replaceState(null, '', location.pathname)
+}
+
 // Local-only persistence (MVP). No accounts; progress never leaves the device.
 export const useStore = create<State>()(
   persist(
