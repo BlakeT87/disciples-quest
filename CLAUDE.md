@@ -9,7 +9,7 @@ Mobile-first, gamified scripture web app. Full design: `docs/core-game-loop-and-
 - Run `npm run check` before committing.
 
 ## Scripture (CSB via API.Bible) rules, from the API.Bible terms
-- Key stays server-side (`netlify/functions/passage.mts`, env `API_BIBLE_KEY`). Never ship it to the browser.
+- Key stays server-side (`netlify/functions/passage.mts`, env `API_Bible_Disciples_Quest` (or `API_BIBLE_KEY`)). Never ship it to the browser.
 - Never commit CSB text. Fetch at runtime; device cache must be refreshed within 30 days, stale = hidden.
 - One day's passage at a time (no bulk extraction). No text-to-speech for CSB. Never modify the text.
 - Show the CSB citation and the api.bible link. FUMS ping is required (anonymous; owner chose CSB + FUMS).

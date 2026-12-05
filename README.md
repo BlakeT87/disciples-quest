@@ -14,4 +14,4 @@ the passage fetch and the anonymous usage ping API.Bible requires (random device
 no account data). Anything added later must be listed here.
 
 ## Deploy notes
-Needs a host that runs `netlify/functions` with env `API_BIBLE_KEY` set. For local dev: `npx netlify dev`.
+Needs a host that runs `netlify/functions` with env `API_Bible_Disciples_Quest` (or `API_BIBLE_KEY`) set. For local dev: `npx netlify dev`.
