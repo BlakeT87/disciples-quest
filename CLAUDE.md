@@ -9,6 +9,7 @@ Mobile-first, gamified scripture web app. Full design: `docs/core-game-loop-and-
 - Run `npm run check` before committing.
 
 ## Scripture (CSB via API.Bible) rules, from the API.Bible terms
+- Hosting: owner's decision, NOT merged to literaldad.com production for now; work through Netlify PR previews only. The passage function only serves the pilot days' refs (allowlist), robots.txt disallows /disciples-quest/, and pages send noindex.
 - Key stays server-side (`netlify/functions/passage.mts`, env `API_Bible_Disciples_Quest` (or `API_BIBLE_KEY`)). Never ship it to the browser.
 - Never commit CSB text. Fetch at runtime; device cache must be refreshed within 30 days, stale = hidden.
 - One day's passage at a time (no bulk extraction). No text-to-speech for CSB. Never modify the text.
