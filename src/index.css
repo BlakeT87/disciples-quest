@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+:root { color-scheme: light; }
+body { margin: 0; background: #faf7f2; color: #2b2622; font-family: "Source Serif 4", Georgia, serif; }
+.reader { font-size: 19px; line-height: 1.625; max-width: 65ch; }
