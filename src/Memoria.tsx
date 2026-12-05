@@ -136,11 +136,11 @@ function Gaps({ verse, phase, onNext, onBack }: { verse: Passage; phase: GapPhas
                     className="inline-flex items-baseline rounded-md px-1"
                     style={{
                       background: 'var(--surface)',
-                      border: `1px solid ${good ? 'var(--accent)' : bad ? 'var(--muted)' : 'var(--border)'}`,
-                      borderBottom: `2px solid ${good ? 'var(--accent)' : 'var(--muted)'}`,
+                      border: `1px solid ${good ? 'var(--ok)' : bad ? 'var(--bad)' : 'var(--border)'}`,
+                      borderBottom: `2px solid ${good ? 'var(--ok)' : bad ? 'var(--bad)' : 'var(--muted)'}`,
                     }}
                   >
-                    {hinted && <span style={{ color: 'var(--accent)' }}>{first}</span>}
+                    {hinted && <span style={{ color: 'var(--muted)' }}>{first}</span>}
                     <input
                       value={typed[i] ?? ''}
                       onChange={(e) => { setTyped({ ...typed, [i]: e.target.value }); setChecked(false) }}
