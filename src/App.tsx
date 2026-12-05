@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { day1 } from './content/day1'
 import { useStore } from './store'
 import type { Status } from './lib/rhythm'
+import { loadPassage, reportFums, type Passage } from './lib/scripture'
 
 const STEPS = [
   { key: 'lectio', title: 'Lectio', hint: 'Read' },
@@ -23,9 +24,21 @@ export default function App() {
   const [step, setStep] = useState(0)
   const [done, setDone] = useState(false)
   useEffect(refresh, [refresh])
+  const [passage, setPassage] = useState<Passage | null | undefined>(undefined)
+  useEffect(() => {
+    loadPassage(day1.passageRef).then((p) => {
+      setPassage(p)
+      if (p) reportFums(p) // anonymous usage ping required by API.Bible; never includes journal data
+    })
+  }, [])
 
   const body: Record<(typeof STEPS)[number]['key'], string> = {
-    lectio: `${day1.passageRef}\n\n${day1.passageText}`,
+    lectio:
+      passage === undefined
+        ? 'Loading…'
+        : passage === null
+          ? 'This passage needs a connection to refresh. Please reconnect briefly and try again.'
+          : `${passage.reference}\n${passage.content.trim()}`,
     theoria: day1.theoria,
     memoria: `${day1.memoriaVerse}\n\n(Interactive recall exercise: coming soon)`,
     oratio: day1.oratio,
@@ -52,6 +65,14 @@ export default function App() {
             {step + 1} / {STEPS.length} · {STEPS[step].title} — {STEPS[step].hint}
           </p>
           <article className="reader whitespace-pre-line">{body[STEPS[step].key]}</article>
+          {STEPS[step].key === 'lectio' && passage && (
+            <p className="text-xs opacity-60">
+              Scripture quotations marked (CSB) are taken from the Christian Standard Bible®, {passage.copyright}.
+              Used by permission. All rights reserved. Christian Standard Bible® and CSB® are federally registered
+              trademarks of Holman Bible Publishers. Scripture via{' '}
+              <a className="underline" href="https://api.bible" target="_blank" rel="noreferrer">API.Bible</a>.
+            </p>
+          )}
           <button
             className="mt-auto rounded-xl bg-stone-800 px-4 py-3 text-white"
             onClick={() => {

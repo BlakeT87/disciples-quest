@@ -8,11 +8,19 @@ Mobile-first, gamified scripture web app. Full design: `docs/core-game-loop-and-
 - **Local-first.** No telemetry, no accounts in the MVP.
 - Run `npm run check` before committing.
 
+## Scripture (CSB via API.Bible) rules, from the API.Bible terms
+- Key stays server-side (`netlify/functions/passage.mts`, env `API_BIBLE_KEY`). Never ship it to the browser.
+- Never commit CSB text. Fetch at runtime; device cache must be refreshed within 30 days, stale = hidden.
+- One day's passage at a time (no bulk extraction). No text-to-speech for CSB. Never modify the text.
+- Show the CSB citation and the api.bible link. FUMS ping is required (anonymous; owner chose CSB + FUMS).
+- Never use API.Bible text to train or prompt-tune an AI.
+- Verify before any public release: CSB publisher license on the API.Bible dashboard, FUMS endpoint details.
+
 ## MVP scope (build only this)
 Daily loop (Lectio, Theoria, Memoria, Oratio, Actio), Rhythm + Pilgrimage counters with Grace Days, local storage, lexicon CI gate.
 
 ## Parking lot (do NOT build without the owner's say-so)
-Virtue matrix, Faith Dice, social conflict, investigation puzzles, Discipleship Circles, Supabase sync, zero-knowledge crypto, CRDT sync, mentor/author tools, liturgical live-ops, React Native shell, YouVersion API integration.
+Virtue matrix, Faith Dice, social conflict, investigation puzzles, Discipleship Circles, Supabase sync, zero-knowledge crypto, CRDT sync, mentor/author tools, liturgical live-ops, React Native shell, YouVersion API integration (CSB comes from API.Bible instead).
 
 ## Open assumptions to confirm
 - Max stored Grace Days is 3 (the design doc does not specify).
