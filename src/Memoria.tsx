@@ -121,7 +121,7 @@ function Gaps({ verse, phase, onNext, onBack }: { verse: Passage; phase: GapPhas
         {peek ? (
           <Intact verse={verse} showRef={false} />
         ) : (
-          <p ref={box} className="reader" style={{ lineHeight: 2.2 }}>
+          <p ref={box} className="reader" style={{ lineHeight: 2.9 }}>
             {ws.map((w, i) => {
               if (!blanks.has(i)) return <span key={i} className="mr-2">{w}</span>
               const { lead, body, trail } = splitWord(w)
