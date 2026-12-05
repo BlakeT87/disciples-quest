@@ -4,3 +4,15 @@
 
 [functions]
   node_bundler = "esbuild"
+
+# SPA fallback (static files and the function match first).
+[[redirects]]
+  from = "/disciples-quest/*"
+  to = "/disciples-quest/index.html"
+  status = 200
+
+# Development build: keep it out of search engines.
+[[headers]]
+  for = "/disciples-quest/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

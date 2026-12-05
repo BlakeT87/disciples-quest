@@ -12,4 +12,4 @@ export default async (req: Request) => {
   }
 }
 
-export const config: Config = { path: '/api/passage' }
+export const config: Config = { path: '/disciples-quest/api/passage' }

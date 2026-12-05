@@ -22,7 +22,7 @@ const read = (ref: string): CacheEntry | null => {
 export async function loadPassage(ref: string, now = Date.now()): Promise<Passage | null> {
   const cached = read(ref)
   try {
-    const res = await fetch(`/api/passage?ref=${encodeURIComponent(ref)}`)
+    const res = await fetch(`${import.meta.env.BASE_URL}api/passage?ref=${encodeURIComponent(ref)}`)
     if (!res.ok) throw new Error(String(res.status))
     const passage: Passage = await res.json()
     localStorage.setItem(key(ref), JSON.stringify({ passage, fetchedAt: now }))
