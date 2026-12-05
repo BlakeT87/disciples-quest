@@ -97,6 +97,10 @@ function Gaps({ verse, phase, onNext, onBack }: { verse: Passage; phase: GapPhas
   const [checked, setChecked] = useState(false)
   const [peek, setPeek] = useState(false)
   const box = useRef<HTMLParagraphElement>(null)
+  // start typing immediately: focus the first empty gap when a round opens or the peek closes
+  useEffect(() => {
+    if (!peek) box.current?.querySelector('input')?.focus()
+  }, [phase, peek])
 
   const ok = (i: number) => (hinted ? isCorrectWithHint : isCorrect)(typed[i] ?? '', ws[i])
   const right = [...blanks].filter(ok).length
