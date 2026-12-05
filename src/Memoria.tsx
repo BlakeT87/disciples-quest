@@ -145,7 +145,7 @@ function Gaps({ verse, phase, onNext, onBack }: { verse: Passage; phase: GapPhas
                       onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); nextInput(e.currentTarget) } }}
                       aria-label={`Missing word ${i + 1}${hinted ? `, starts with ${[...body][0] ?? ''}` : ''}`}
                       autoCapitalize="off" autoComplete="off" autoCorrect="off" spellCheck={false}
-                      size={Math.max(2, [...body].length)}
+                      style={{ '--n': Math.max(1, [...body].length) } as React.CSSProperties}
                       data-state={state}
                       className="gap-input"
                     />

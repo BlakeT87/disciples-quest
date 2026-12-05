@@ -25,11 +25,16 @@ h1, .heading { font-family: "League Spartan", system-ui, sans-serif; font-weight
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
-/* Memoria gap: a light underline, not a box. Green = right, red = wrong, only after "Check". */
+/* Memoria gap: one underline per letter (shows word length), no box.
+   Green = right, red = wrong, only after "Check". */
 .gap-input {
-  background: transparent; color: var(--text); font: inherit; line-height: 1.4; text-align: center;
-  border: 0; border-bottom: 2px solid var(--muted); border-radius: 0; padding: 0 2px; outline: none;
+  --u: var(--muted);
+  --cell: 0.62em;
+  background: repeating-linear-gradient(to right, var(--u) 0 calc(var(--cell) - 0.12em), transparent calc(var(--cell) - 0.12em) var(--cell)) left bottom / 100% 2px no-repeat;
+  color: var(--text); font: inherit; line-height: 1.4; text-align: left; letter-spacing: 0;
+  border: 0; border-radius: 0; padding: 0 0 2px; outline: none;
+  width: calc(var(--n) * var(--cell));
 }
-.gap-input:focus { border-bottom-color: var(--text); }
-.gap-input[data-state='good'] { border-bottom-color: var(--ok); }
-.gap-input[data-state='bad'] { border-bottom-color: var(--bad); }
+.gap-input:focus { --u: var(--text); }
+.gap-input[data-state='good'] { --u: var(--ok); }
+.gap-input[data-state='bad'] { --u: var(--bad); }
