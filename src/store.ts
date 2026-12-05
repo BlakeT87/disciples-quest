@@ -9,7 +9,7 @@ interface State {
   completeToday: () => void
 }
 
-// Local-only persistence (MVP). No accounts, no telemetry.
+// Local-only persistence (MVP). No accounts; progress never leaves the device.
 export const useStore = create<State>()(
   persist(
     (set, get) => ({

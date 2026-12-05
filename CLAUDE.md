@@ -5,7 +5,7 @@ Mobile-first, gamified scripture web app. Full design: `docs/core-game-loop-and-
 ## Rules
 - **Theology content is the owner's.** Never invent theology, prayers, or insights. Placeholder text must be marked `PLACEHOLDER` and replaced from the owner's Logos library before release.
 - **Anti-PBL / grace-first.** No leaderboards, no red streak resets, no guilt copy. `npm run lint:lexicon` enforces the banned-phrase list.
-- **Local-first.** No telemetry, no accounts in the MVP.
+- **Local-first.** Only unavoidable, anonymous operational telemetry (e.g. API.Bible FUMS), disclosed in the privacy note. Never journal/prayer content, never sold, never used for targeting. No accounts in the MVP.
 - Run `npm run check` before committing.
 
 ## Scripture (CSB via API.Bible) rules, from the API.Bible terms

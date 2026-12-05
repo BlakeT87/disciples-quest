@@ -9,7 +9,7 @@ As established in contemporary liturgical theology and behavioral critique, huma
 1. **Formation Over Extraction** : The core metric of success is not session duration or unreflective click-throughs, but theological comprehension, affective resonance, and behavioral application in everyday life.  
 2. **Grace Over Loss Aversion** : Spiritual disciplines must never be weaponized through anxiety. Mechanical progression distinguishes between temporary cadence and cumulative spiritual pilgrimage, providing structural forgiveness for life's disruptions.  
 3. **Investigation Over Trivia** : Understanding ancient narrative demands active textual deduction. The system discards superficial multiple-choice recall in favor of structured hermeneutical deduction modeled on investigative game design.  
-4. **Local Sovereignty Over Data Surveillance** : Confession, prayer, and personal reflection represent sacred confidences. The platform guarantees local data ownership and cryptographic privacy, rejecting the monetization and behavioral telemetry exposed in recent faith-tech critiques.
+4. **Local Sovereignty Over Data Surveillance** : Confession, prayer, and personal reflection represent sacred confidences. The platform guarantees local data ownership and cryptographic privacy, rejecting the monetization and behavioral telemetry exposed in recent faith-tech critiques. **Telemetry policy:** Telemetry is limited to what is unavoidable to publish and operate the app (for example, usage reporting required by licensed-scripture providers, hosting and app-store logs, crash reports). It is anonymous, never includes journal, prayer, or reflection content, is never sold or brokered, and is never used for behavioral targeting, engagement manipulation, or advertising. Each item is disclosed in the in-app privacy note.
 
 Dimension,Conventional Faith-Gamification,Disciple’s Quest Architecture  
 Primary Psychological Drive,Loss Aversion (Octalysis Core Drive 8\) & Extrinsic Reward (PBL),"Epic Meaning (Core Drive 1), Empowerment (Core Drive 3), & Social Influence (Core Drive 5)"  
@@ -17,7 +17,7 @@ Daily Habit Metric,Binary unbroken streak with total reset upon lapse,Dual-metri
 Textual Interaction,Passive scrolling or speed-skimming to advance progress bar,"Active inductive investigation (Observation, Interpretation, Application)"  
 Conflict Resolution,Tactical combat math against physical monsters,"Moral discernment, spiritual composure tests, and dialogue-driven conviction"  
 Social Structure,Public competitive leaderboards and comparative percentiles,"Asynchronous Discipleship Circles, Paul-Timothy mentorship, and zero-knowledge privacy"  
-Data Topology,"Centralized cloud analytics, user behavioral tracking, and data brokering",Local-first architecture: client-side SQLite/IndexedDB with encrypted synchronization
+Data Topology,"Centralized cloud analytics, user behavioral tracking, and data brokering",Local-first architecture: client-side SQLite/IndexedDB with encrypted synchronization; minimal operational telemetry only
 
 #### 2\. Macro-Loop: The Player Journey Across Octalysis Phases
 
@@ -87,7 +87,7 @@ As documented in the product evolution of  *Shalom* , a basic 5-step reading loo
 * *Mechanism* : The system presents a structured deductive scenario or Socratic query rather than a generic trivia question. The player must resolve a hermeneutical or ethical tension arising directly from the text.  
 * *Cognitive Target* : Deep-loop cognitive appraisal and active synthesis.  
 * **Notatio (What Stood Out)** :  
-* *Mechanism* : An optional private journaling field. Text is captured locally with zero telemetry, allowing the user to record personal confessions, observations, or unresolved questions.  
+* *Mechanism* : An optional private journaling field. Text is captured and encrypted on the device and is never included in any telemetry, allowing the user to record personal confessions, observations, or unresolved questions.  
 * *Cognitive Target* : Metacognitive externalization, activating the IKEA effect of personal investment in one's spiritual record.  
 * **Oratio (Pray This)** :  
 * *Mechanism* : A pre-authored, responsive prayer directly grounded in the day’s scripture and theological insight. The player can read it aloud or tap to adopt it without cognitive authoring fatigue.  
