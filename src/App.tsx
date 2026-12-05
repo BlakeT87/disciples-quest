@@ -3,6 +3,8 @@ import { DAYS, PILOT_LENGTH, isReady } from './content/days'
 import { useStore } from './store'
 import { isSameLocalDay, type Status } from './lib/rhythm'
 import { loadPassage, reportFums, type Passage } from './lib/scripture'
+import { Citation } from './Citation'
+import { Memoria } from './Memoria'
 
 const STEPS = [
   { key: 'lectio', title: 'Lectio', hint: 'Read' },
@@ -51,7 +53,7 @@ export default function App() {
             ? 'This passage needs a connection to refresh. Please reconnect briefly and try again.'
             : `${passage.reference}\n${passage.content.trim()}`,
       theoria: `${day.theoria.text}\n\n— ${day.theoria.source}`,
-      memoria: `${day.memoriaVerse}\n\n(Interactive recall exercise: coming soon)`,
+      memoria: '',
       oratio: day.oratio,
       actio: `${day.actio.text}\n\nVirtue practiced: ${day.actio.virtue}`,
     }
@@ -83,25 +85,24 @@ export default function App() {
           <p className="heading text-xs uppercase tracking-wide" style={{ color: 'var(--muted)' }}>
             Day {day.day} · {step + 1} / {STEPS.length} · {STEPS[step].title} — {STEPS[step].hint}
           </p>
-          <article className="reader whitespace-pre-line">{body[STEPS[step].key]}</article>
-          {STEPS[step].key === 'lectio' && passage && (
-            <p className="text-xs" style={{ color: 'var(--muted)' }}>
-              Scripture quotations marked (CSB) are taken from the Christian Standard Bible®, {passage.copyright}.
-              Used by permission. All rights reserved. Christian Standard Bible® and CSB® are federally registered
-              trademarks of Holman Bible Publishers. Scripture via{' '}
-              <a className="underline" href="https://api.bible" target="_blank" rel="noreferrer">API.Bible</a>.
-            </p>
+          {STEPS[step].key === 'memoria' ? (
+            <Memoria key={day.day} verseRef={day.memoriaRef} onDone={() => setStep(step + 1)} />
+          ) : (
+            <>
+              <article className="reader whitespace-pre-line">{body[STEPS[step].key]}</article>
+              {STEPS[step].key === 'lectio' && passage && <Citation copyright={passage.copyright} />}
+              <button
+                className="heading mt-auto rounded-xl px-4 py-3 text-lg"
+                style={{ background: 'var(--cream)', color: 'var(--navy)' }}
+                onClick={() => {
+                  if (step < STEPS.length - 1) setStep(step + 1)
+                  else { completeToday(); setStep(0) }
+                }}
+              >
+                {step < STEPS.length - 1 ? 'Continue' : 'Complete today’s journey'}
+              </button>
+            </>
           )}
-          <button
-            className="heading mt-auto rounded-xl px-4 py-3 text-lg"
-            style={{ background: 'var(--cream)', color: 'var(--navy)' }}
-            onClick={() => {
-              if (step < STEPS.length - 1) setStep(step + 1)
-              else { completeToday(); setStep(0) }
-            }}
-          >
-            {step < STEPS.length - 1 ? 'Continue' : 'Complete today’s journey'}
-          </button>
         </section>
       )}
     </main>

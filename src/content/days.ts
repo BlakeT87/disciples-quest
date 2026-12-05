@@ -10,7 +10,7 @@ export interface DayContent {
   status: 'draft' | 'ready'
   passageRef: string
   theoria: { text: string; source: string }
-  memoriaVerse: string
+  memoriaRef: string // API.Bible reference for one verse inside the day's passage, e.g. GEN.1.1
   oratio: string
   actio: { text: string; virtue: Virtue | '' }
 }

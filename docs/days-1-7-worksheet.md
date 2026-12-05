@@ -20,7 +20,7 @@ and I'll turn it into the app's day files.
 ## Day 1: Genesis 1:1-5
 - **Theoria** (one thing this passage shows about God's character, 1-2 sentences):
 - **Source** (Logos resource and section, or a Scripture cross-reference):
-- **Memoria** (one verse from this passage, reference only):
+- **Memoria** (one verse from this passage, reference only, e.g. Genesis 1:1; the app shows the text itself):
 - **Oratio** (short prayer grounded in this passage):
 - **Actio** (one concrete, doable thing today):
 - **Virtue practiced** (Temperance / Faithfulness / Humility / Charity / Patience):
