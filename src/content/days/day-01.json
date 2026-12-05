@@ -1,0 +1,16 @@
+{
+  "day": 1,
+  "act": 1,
+  "status": "draft",
+  "passageRef": "GEN.1.1-GEN.1.5",
+  "theoria": {
+    "text": "",
+    "source": ""
+  },
+  "memoriaVerse": "",
+  "oratio": "",
+  "actio": {
+    "text": "",
+    "virtue": ""
+  }
+}

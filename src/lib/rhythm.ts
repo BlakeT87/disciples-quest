@@ -55,3 +55,9 @@ export function complete(p: Progress, now: number): Progress {
     lastCompletedAt: now,
   }
 }
+
+/** True if both timestamps fall on the same local calendar day. */
+export function isSameLocalDay(a: number, b: number): boolean {
+  const x = new Date(a), y = new Date(b)
+  return x.getFullYear() === y.getFullYear() && x.getMonth() === y.getMonth() && x.getDate() === y.getDate()
+}

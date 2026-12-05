@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { complete, evaluate, initialProgress, WINDOW_MS } from './rhythm'
+import { complete, evaluate, initialProgress, isSameLocalDay, WINDOW_MS } from './rhythm'
 
 const H = 60 * 60 * 1000
 
@@ -24,5 +24,13 @@ describe('rhythm', () => {
     expect(p.graceDays).toBe(1)
     p = complete(p, 48 * H)
     expect(p.graceDays).toBe(2)
+  })
+})
+
+describe('isSameLocalDay', () => {
+  it('matches the same day and splits different days', () => {
+    const noon = new Date(2026, 11, 5, 12).getTime()
+    expect(isSameLocalDay(noon, new Date(2026, 11, 5, 23, 59).getTime())).toBe(true)
+    expect(isSameLocalDay(noon, new Date(2026, 11, 6, 0, 1).getTime())).toBe(false)
   })
 })

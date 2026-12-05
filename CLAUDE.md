@@ -16,6 +16,14 @@ Mobile-first, gamified scripture web app. Full design: `docs/core-game-loop-and-
 - Never use API.Bible text to train or prompt-tune an AI.
 - Verify before any public release: CSB publisher license on the API.Bible dashboard, FUMS endpoint details.
 
+## Canon coverage rule (owner's decision)
+Cover the whole Bible across the campaign, but not every passage: selective passages, 5-8 verses a day, paced by the
+design doc's Act map (§9): I Gen-Deut (days 1-60), II Josh-2 Kings + Psalms (61-150), III Prophets + Wisdom (151-210),
+IV Gospels (211-285), V Acts + Epistles (286-345), VI General Epistles + Revelation (346-365).
+Days 1-7 (pilot) are Gen 1:1-5, 1:26-31, 2:18-25, 3:1-7, 3:8-15, 3:17-24, 12:1-8 (Creation, Fall, Covenant),
+chosen by Claude from the doc's Act I and Octalysis Onboarding phase; the owner may swap any of them.
+Day content lives in `src/content/days/day-NN.json`; a day shows only when `status` is `ready`.
+
 ## MVP scope (build only this)
 Daily loop (Lectio, Theoria, Memoria, Oratio, Actio), Rhythm + Pilgrimage counters with Grace Days, local storage, lexicon CI gate.
 
