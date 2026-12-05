@@ -48,10 +48,10 @@ export default function App() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 p-5">
       <header>
-        <h1 className="text-2xl font-semibold">Disciple’s Quest</h1>
-        <p className="mt-1 text-sm opacity-70">{MESSAGE[status]}</p>
+        <h1 className="text-3xl">Disciple’s Quest</h1>
+        <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>{MESSAGE[status]}</p>
         <p className="mt-2 text-sm">
-          {progress.pilgrimageDays} days on the Pilgrim Road · Rhythm {progress.rhythm} · Grace {progress.graceDays}
+          {progress.pilgrimageDays} {progress.pilgrimageDays === 1 ? 'day' : 'days'} on the Pilgrim Road · Rhythm {progress.rhythm} · Grace {progress.graceDays}
         </p>
       </header>
 
@@ -61,12 +61,12 @@ export default function App() {
         </section>
       ) : (
         <section className="flex flex-1 flex-col gap-4">
-          <p className="text-xs uppercase tracking-wide opacity-60">
+          <p className="heading text-xs uppercase tracking-wide" style={{ color: 'var(--muted)' }}>
             {step + 1} / {STEPS.length} · {STEPS[step].title} — {STEPS[step].hint}
           </p>
           <article className="reader whitespace-pre-line">{body[STEPS[step].key]}</article>
           {STEPS[step].key === 'lectio' && passage && (
-            <p className="text-xs opacity-60">
+            <p className="text-xs" style={{ color: 'var(--muted)' }}>
               Scripture quotations marked (CSB) are taken from the Christian Standard Bible®, {passage.copyright}.
               Used by permission. All rights reserved. Christian Standard Bible® and CSB® are federally registered
               trademarks of Holman Bible Publishers. Scripture via{' '}
@@ -74,7 +74,8 @@ export default function App() {
             </p>
           )}
           <button
-            className="mt-auto rounded-xl bg-stone-800 px-4 py-3 text-white"
+            className="heading mt-auto rounded-xl px-4 py-3 text-lg"
+            style={{ background: 'var(--cream)', color: 'var(--navy)' }}
             onClick={() => {
               if (step < STEPS.length - 1) setStep(step + 1)
               else { completeToday(); setDone(true) }
